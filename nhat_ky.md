@@ -1,114 +1,86 @@
-
 # NHẬT KÝ LÀM VIỆC VỚI CLAUDE CODE
 
 ## 1. Trước khi giao
 
 - **Ứng dụng:** Todo App.
-- **Nhiệm vụ:** Bổ sung chức năng đếm số công việc đã hoàn thành.
-- **File dự kiến thay đổi:** `src/tasks.js`.
-- **File tạo mới:** `test/completed.test.js`.
-- **File nhật ký:** `nhat_ky.md`.
-
-### Định nghĩa chức năng
-
-Hàm `countCompleted(list)` nhận vào danh sách công việc và trả về số lượng công việc có thuộc tính `done === true`.
-
-### Tiêu chí hoàn thành
-
-1. Đếm đúng số công việc đã hoàn thành.
-2. Không tính công việc chưa hoàn thành.
-3. Danh sách rỗng trả về 0.
-4. Không làm thay đổi danh sách ban đầu.
-5. Hai test mới chạy thành công.
-6. Không chỉnh sửa ba file test cũ.
-
-### Trạng thái ban đầu
-
-- Số test trước khi thực hiện: 4.
-- Repository ban đầu chưa có Git.
-- Đã xác định phạm vi thay đổi trước khi giao việc.
+- **Việc nhỏ đã chọn:** Đếm số công việc đã hoàn thành.
+- **Định nghĩa:** `countCompleted(list)` trả về số phần tử có `done === true`.
+- **Tiêu chí hoàn thành:**
+  1. Đếm đúng các công việc có `done === true`.
+  2. Không tính công việc chưa hoàn thành.
+  3. Danh sách rỗng trả về `0`.
+  4. Có 2 test mới cho danh sách hỗn hợp và danh sách rỗng.
+  5. Không sửa `test/filters.test.js`, `test/render.test.js`, `test/tasks.test.js`.
+- **Số test trước:** 4.
+- **Kiểm tra ban đầu:** `npm test` chạy 4 test, `# pass 4`, `# fail 0`.
+- **Commit trước khi sửa:** `chore: initial todo app`.
 
 ## 2. Kế hoạch
 
 | Điểm dừng | Đọc thấy | Quyết định |
 |---|---|---|
-| Kế hoạch | Claude Code đề xuất bổ sung `countCompleted()` trong `src/tasks.js` và tạo 2 test mới. | Chấp nhận nếu đúng phạm vi đã giao. |
-| Kế hoạch | Không cần thay đổi logic lọc, render hoặc dữ liệu công việc hiện tại. | Không mở rộng phạm vi. |
-| Kế hoạch | Ba file test cũ không nằm trong phạm vi chỉnh sửa. | Giữ nguyên. |
+| Kế hoạch | `src/tasks.js` đã có `countCompleted(list)` dùng `filter(t => t.done === true).length` và export hàm. | Giữ nguyên logic vì đáp ứng định nghĩa. |
+| Kế hoạch | Hai test mới đang đặt nhầm trong `src/completed.js`, không nằm trong thư mục test. | Chuyển test sang `test/completed.test.js` để `node --test` tự phát hiện. |
+| Kế hoạch | `package.json` khai báo `npm test` chạy `node --test`. | Dùng `npm test` để kiểm tra toàn bộ test. |
 
-Số test trước: 4.
+**Số test trước:** 4.
 
 ## 3. Diff
 
 | Điểm dừng | Đọc thấy | Quyết định |
 |---|---|---|
-| Diff | Bổ sung `countCompleted(list)` sử dụng `filter()` để đếm công việc có `done === true`. | Đồng ý. |
-| Diff | Export thêm hàm `countCompleted` để các module khác sử dụng. | Đồng ý. |
-| Diff | Tạo `test/completed.test.js` với 2 trường hợp kiểm thử. | Đồng ý. |
-| Diff | Ba file `filters.test.js`, `render.test.js`, `tasks.test.js` không bị sửa. | Đồng ý. |
+| Diff | `countCompleted()` trong `src/tasks.js` đã đúng logic và được export. | Không thay đổi file này. |
+| Diff | `src/completed.js` chứa hai test nhưng sai vị trí. | Xóa file test đặt nhầm sau khi chuyển nội dung. |
+| Diff | `test/completed.test.js` có 2 test: danh sách hỗn hợp kỳ vọng `2`, danh sách rỗng kỳ vọng `0`. | Chấp nhận. |
+| Diff | `test/filters.test.js`, `test/render.test.js`, `test/tasks.test.js` không bị chỉnh sửa. | Giữ nguyên cả ba file. |
+| Diff | `nhat_ky.md` được đặt tại thư mục gốc của repository `todo-app`. | Đúng vị trí yêu cầu. |
 
-Số test trước: 4.
-
-Số test dự kiến sau: 6.
+**Số test trước:** 4.  
+**Số test sau theo cấu trúc mới:** 6.
 
 ## 4. Lệnh
 
-Các lệnh được sử dụng để kiểm tra:
+Đã chạy tại thư mục gốc `todo-app`:
 
 ```bash
 npm test
 ```
 
-Nếu dự án sử dụng Node.js Test Runner trực tiếp:
-
-```bash
-node --test
-```
-
 | Điểm dừng | Đọc thấy | Quyết định |
 |---|---|---|
-| Lệnh | Chạy lệnh kiểm thử, chỉ thực hiện test, không chỉnh sửa mã nguồn. | Chờ kết quả và đối chiếu. |
-| Lệnh | Kết quả thực tế: [điền số test đã chạy]. | [Chấp nhận nếu tất cả test thành công]. |
-| Lệnh | Số test lỗi: [điền số lỗi]. | [Không duyệt nếu còn test lỗi]. |
+| Lệnh | `npm test` gọi `node --test` và phát hiện 6 test. | Chấp nhận. |
+| Lệnh | Kết quả: `# tests 6`, `# pass 6`, `# fail 0`. | Chấp nhận; tất cả test đạt. |
+| Lệnh | Hai test mới chạy cùng bốn test cũ. | Xác nhận test mới đã được phát hiện. |
 
-Kết quả mong đợi:
-
-- Tổng số test: 6.
-- Test thành công: 6.
-- Test thất bại: 0.
+**Kết quả thực tế sau sửa:**
+- Tổng số test: **6**.
+- Thành công: **6**.
+- Thất bại: **0**.
 
 ## 5. Sau khi duyệt
 
 ### Kiểm tra cuối cùng
 
-- [ ] `src/tasks.js` có hàm `countCompleted()`.
-- [ ] `test/completed.test.js` có 2 test mới.
-- [ ] `test/filters.test.js` không thay đổi.
-- [ ] `test/render.test.js` không thay đổi.
-- [ ] `test/tasks.test.js` không thay đổi.
-- [ ] Toàn bộ test chạy thành công.
-- [ ] Đã kiểm tra Git diff.
-- [ ] Đã commit kết quả.
+- [x] `src/tasks.js` có hàm `countCompleted()`.
+- [x] `test/completed.test.js` nằm đúng thư mục và có 2 test.
+- [x] `test/filters.test.js` giữ nguyên.
+- [x] `test/render.test.js` giữ nguyên.
+- [x] `test/tasks.test.js` giữ nguyên.
+- [x] `npm test` chạy thành công: 6/6.
+- [x] Đã kiểm tra diff và `git diff --check`.
+- [x] Đã commit bản sửa.
 
 ### Kết quả
 
-- Số test trước: 4.
-- Số test sau: [điền kết quả thực tế].
-- Số test thất bại: [điền kết quả thực tế].
-- Trạng thái: [Hoàn thành / Cần sửa lỗi].
+- Số test trước: **4**.
+- Số test sau: **6**.
+- Số test thất bại: **0**.
+- Trạng thái: **Hoàn thành sửa lỗi vị trí test và kiểm thử**.
 
 ### Commit
 
-```bash
-git add src/tasks.js test/completed.test.js nhat_ky.md
-
-git commit -m "feat: add completed task counter"
-```
+`fix: move completed tests into test directory and update journal`
 
 ### Kết luận
 
-Đã bổ sung chức năng đếm số công việc hoàn thành cho Todo App.
-
-Quá trình thực hiện tuân thủ nguyên tắc giao việc nhỏ, xác định tiêu chí hoàn thành trước khi sử dụng AI, kiểm tra kế hoạch, đọc diff, kiểm tra lệnh và duyệt kết quả trước khi commit.
-
-Ba file test cũ được giữ nguyên.
+Hàm `countCompleted()` được giữ nguyên vì đã đúng logic. Hai test mới được chuyển từ vị trí sai `src/completed.js` sang `test/completed.test.js`, nhờ đó Node.js Test Runner phát hiện và chạy cùng ba file test cũ. Nhật ký ghi lại kết quả kiểm thử thực tế của bản sửa.
